@@ -1,0 +1,47 @@
+﻿{
+   "CodeGenerationMode": 2,
+   "ContextClassName": "DB_OdoremContext",
+   "ContextNamespace": "Odorem",
+   "DefaultDacpacSchema": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": true,
+   "ModelNamespace": null,
+   "OutputContextPath": "Infrastructure",
+   "OutputPath": "Models",
+   "ProjectRootNamespace": "Odorem.Api",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 0,
+   "SelectedToBeGenerated": 0,
+   "Tables": [
+      {
+         "Name": "[dbo].[tbMarcas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbMedidas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbProductos]",
+         "ObjectType": 0
+      }
+   ],
+   "UiHint": "JOHN-EB\\SQLEXPRESS.DB_Odorem",
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": true,
+   "UseDbContextSplitting": true,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": true,
+   "UseNoConstructor": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UseSchemaFolders": false,
+   "UseSpatial": false
+}
