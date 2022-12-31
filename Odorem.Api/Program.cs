@@ -1,9 +1,22 @@
 using Microsoft.EntityFrameworkCore;
+using Odorem.Api.Feature;
+using Odorem.Api.Feature.Auth;
+using Odorem.Api.Helpers.FileFtp;
 using Odorem.Api.Odorem;
 
 var builder = WebApplication.CreateBuilder(args);
-
+var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 // Add services to the container.
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: MyAllowSpecificOrigins,
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+        });
+});
 
 builder.Services.AddControllers();
 
@@ -12,8 +25,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<DB_OdoremContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("ODOREM")));
 var s = builder.Configuration.GetConnectionString("ODOREM");
+builder.Services.AddTransient<ProductosServices>();
+builder.Services.AddTransient<LogninService>();
+builder.Services.AddTransient<IFileFtp, FileFtpWebRequest>();
+
 //builder.Services.AddDbContext<LogisticDbContext>(o => o.UseSqlServer(
-//                builder.Configuration.GetConnectionStringFromENV("LOGISTIC")
+//                builder._Configuration.GetConnectionStringFromENV("LOGISTIC")
 
 var app = builder.Build();
 
@@ -23,10 +40,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+app.UseCors(MyAllowSpecificOrigins);
 
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
 
 app.MapControllers();
 

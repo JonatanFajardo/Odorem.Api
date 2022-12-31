@@ -20,6 +20,8 @@ namespace Odorem.Api.Odorem
         {
         }
 
+        public virtual DbSet<Rol> Rol { get; set; }
+        public virtual DbSet<Usuarios> Usuarios { get; set; }
         public virtual DbSet<tbMarcas> tbMarcas { get; set; }
         public virtual DbSet<tbMedidas> tbMedidas { get; set; }
         public virtual DbSet<tbProductos> tbProductos { get; set; }
@@ -35,6 +37,8 @@ namespace Odorem.Api.Odorem
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.ApplyConfiguration(new Configurations.RolConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.UsuariosConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbMarcasConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbMedidasConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbProductosConfiguration());

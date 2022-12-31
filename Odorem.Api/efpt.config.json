@@ -14,6 +14,10 @@
    "SelectedToBeGenerated": 0,
    "Tables": [
       {
+         "Name": "[dbo].[Rol]",
+         "ObjectType": 0
+      },
+      {
          "Name": "[dbo].[tbMarcas]",
          "ObjectType": 0
       },
@@ -23,6 +27,10 @@
       },
       {
          "Name": "[dbo].[tbProductos]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Usuarios]",
          "ObjectType": 0
       }
    ],

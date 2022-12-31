@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Odorem.Api.Feature.Dtos;
 using Odorem.Api.Models;
 
 namespace Odorem.Api
@@ -7,7 +8,9 @@ namespace Odorem.Api
     {
         public MapProfile()
         {
-            CreateMap<tbProductos, ProductosDto>();
+            CreateMap<tbProductos, ProductosDto>().ReverseMap();
+            CreateMap<tbMedidas, MedidasDto>().ReverseMap();
+            CreateMap<tbMarcas, MarcasDto>().ReverseMap();
         }
     }
 }

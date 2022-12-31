@@ -2,8 +2,9 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using Odorem.Api.Models;
 
-namespace Odorem.Api.Models
+namespace Odorem.Api.Feature.Dtos
 {
     public partial class ProductosDto
     {
