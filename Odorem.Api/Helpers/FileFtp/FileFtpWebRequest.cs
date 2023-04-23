@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using System.Diagnostics;
+using System.Net;
 
 namespace Odorem.Api.Helpers.FileFtp
 {
@@ -19,15 +20,8 @@ namespace Odorem.Api.Helpers.FileFtp
                 //var title = _Configuration.GetSection("LoggingFTP:algo").Value;
 
                 FtpWebRequest request = CreateFtpWebRequest(WebRequestMethods.Ftp.ListDirectory);
-                //FtpWebRequest request = (FtpWebRequest)WebRequest.Create(_Configuration[$"LoggingFTP:{resquestUri}"]);
-                //request.Method = WebRequestMethods.Ftp.ListDirectory;
-                //request.Credentials = new NetworkCredential(_Configuration["LoggingFTP:User"], _Configuration["LoggingFTP:Password"]);
-                //request.Proxy = null;
-                //request.EnableSsl = true;
-
-                //request.UseBinary = false;
-                //request.UsePassive = true;
-
+                 
+                request.Credentials = new NetworkCredential(_Configuration[$"{Destiny}:User"], _Configuration[$"{Destiny}:Password"]);
                 FtpWebResponse response = (FtpWebResponse)request.GetResponse();
                 Stream responseStream = response.GetResponseStream();
                 StreamReader reader = new StreamReader(responseStream);
@@ -46,7 +40,7 @@ namespace Odorem.Api.Helpers.FileFtp
             }
         }
 
-        public string? Upload(IFormFile File)
+        public async Task<string?> Upload(IFormFile File)
         {
 
             try
@@ -67,7 +61,7 @@ namespace Odorem.Api.Helpers.FileFtp
                 using (var ms = new MemoryStream())
                 {
                     int read;
-                    while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
+                    while ((read = await stream.ReadAsync(buffer, 0, buffer.Length)) > 0)
                     {
                         ms.Write(buffer, 0, read);
                     }
@@ -87,37 +81,57 @@ namespace Odorem.Api.Helpers.FileFtp
             }
         }
 
-        public byte[]? Download(string NombreImagen)
+        public async Task<string?> DownloadAsync(string NombreImagen)
         {
             try
             {
                 string downloadUri = $"{NombreImagen}";
-                //string downloadUri = $"{_Configuration[$"LoggingFTP:{ResquestUri}"]}/{NombreImagen}";
-                //FtpWebRequest request = (FtpWebRequest)WebRequest.Create(downloadUri);
-                //request.Method = WebRequestMethods.Ftp.DownloadFile;
-                //request.Credentials = new NetworkCredential(_Configuration["LoggingFTP:User"], _Configuration["LoggingFTP:Password"]);
                 FtpWebRequest request = CreateFtpWebRequest(WebRequestMethods.Ftp.DownloadFile, downloadUri);
 
-                FtpWebResponse response = (FtpWebResponse)request.GetResponse();
-                byte[]? bytes = default(byte[]);
-                using (var memstream = new MemoryStream())
+                using (FtpWebResponse response = (FtpWebResponse)await request.GetResponseAsync())
                 {
-                    Stream responseStream = response.GetResponseStream();
-                    StreamReader reader = new StreamReader(responseStream);
-                    reader.BaseStream.CopyTo(memstream);
-                    bytes = memstream.ToArray();
-                    reader.Close();
-                    response.Close();
+                    using (var memstream = new MemoryStream())
+                    {
+                        using (Stream responseStream = response.GetResponseStream())
+                        {
+                            await responseStream.CopyToAsync(memstream);
+                        }
+                        return $"data:image/png;base64,{Convert.ToBase64String(memstream.ToArray())}";
+                    }
                 }
-                string base64 = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
-                //base64 = + base64;        
-                return bytes;
             }
-            catch (WebException)
+            catch (WebException e)
             {
                 return null;
             }
         }
+
+
+        public string? Download(string NombreImagen)
+        {
+            try
+            {
+                string downloadUri = $"{NombreImagen}";
+                FtpWebRequest request = CreateFtpWebRequest(WebRequestMethods.Ftp.DownloadFile, downloadUri);
+
+                using (FtpWebResponse response = (FtpWebResponse)request.GetResponse())
+                {
+                    using (var memstream = new MemoryStream())
+                    {
+                        using (Stream responseStream = response.GetResponseStream())
+                        {
+                            responseStream.CopyTo(memstream);
+                        }
+                        return $"data:image/png;base64,{Convert.ToBase64String(memstream.ToArray())}";
+                    }
+                }
+            }
+            catch (WebException e)
+            {
+                return null;
+            }
+        }
+
 
         private FtpWebRequest CreateFtpWebRequest(string method, string path = null)
         {
@@ -136,7 +150,7 @@ namespace Odorem.Api.Helpers.FileFtp
 
             return req;
         }
-
+    
         //public void Upload(IFormFile File)
         //{
         //    throw new NotImplementedException();

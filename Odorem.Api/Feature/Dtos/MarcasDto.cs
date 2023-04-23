@@ -10,7 +10,6 @@ namespace Odorem.Api.Feature.Dtos
     { 
         public int marc_Id { get; set; }
         public string marc_Nombre { get; set; }
-
-        public virtual ICollection<tbProductos> tbProductos { get; set; }
+         
     }
 }

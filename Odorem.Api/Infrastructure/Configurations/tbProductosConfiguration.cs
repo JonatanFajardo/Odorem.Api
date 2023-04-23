@@ -15,21 +15,25 @@ namespace Odorem.Api.Odorem.Configurations
         {
             entity.HasKey(e => e.prod_Id);
 
-            entity.Property(e => e.prod_Nombre)
-                .HasMaxLength(10)
-                .IsFixedLength();
+            entity.Property(e => e.prod_LinkDocumento)
+                .HasMaxLength(5000)
+                .IsUnicode(false);
 
-            entity.Property(e => e.prod_Precio).HasColumnType("decimal(10, 2)");
+            entity.Property(e => e.prod_Nombre).HasMaxLength(450);
+
+            entity.Property(e => e.prod_PrecioBruto).HasColumnType("decimal(10, 2)");
+
+            entity.Property(e => e.prod_PrecioNeto).HasColumnType("decimal(10, 2)");
+
+            entity.Property(e => e.prod_Sexo)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .IsFixedLength();
 
             entity.HasOne(d => d.marc)
                 .WithMany(p => p.tbProductos)
                 .HasForeignKey(d => d.marc_Id)
                 .HasConstraintName("FK_tbProductos_tbMarcas");
-
-            entity.HasOne(d => d.medi)
-                .WithMany(p => p.tbProductos)
-                .HasForeignKey(d => d.medi_Id)
-                .HasConstraintName("FK_tbProductos_tbMedidas");
 
             OnConfigurePartial(entity);
         }

@@ -4,7 +4,8 @@
     {
         public string Destiny { get; set; }
         public List<string> ListFiles();
-        public string Upload(IFormFile File);
-        public byte[] Download(string NombreImagen);
+        public Task<string?> Upload(IFormFile File);
+        public Task<string?> DownloadAsync(string NombreImagen);
+        public string? Download(string NombreImagen);
     }
 }

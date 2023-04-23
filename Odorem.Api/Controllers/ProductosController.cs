@@ -1,12 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Odorem.Api.Feature;
 using Odorem.Api.Helpers.FileFtp;
+using Odorem.Api.Models;
+using System.Diagnostics;
 using System.Text;
 
 namespace Odorem.Api.Controllers
 {
+    [Route("api/[controller]")]
     [ApiController]
-    [Route("[controller]")]
     public class ProductosController : ControllerBase
     {
         private readonly ProductosServices _productosServices;
@@ -20,11 +22,31 @@ namespace Odorem.Api.Controllers
         }
 
         [HttpGet("ObtenerProductosCards")]
-        public IActionResult ObtenerProductosCards()
+        public async Task<IActionResult> ObtenerProductosCardsAsync()
         {
-            var resul = _productosServices.ObtenerProductos();
-            return Ok(resul);
+            List<Feature.Dtos.ProductosDto> ObtenerProductos = _productosServices.ObtenerProductos();
+
+            int pageSize = 200;
+            int startIndex = 0;
+
+            //var paginaElementos = ObtenerProductos.Skip(startIndex).Take(pageSize);
+            //foreach (var item in ObtenerProductos)
+            //{
+            //        string s = await _fileFtp.DownloadAsync(item.prod_LinkDocumento);
+            //    item.prod_Documento = s;
+            //}
+
+            return Ok(ObtenerProductos);
         }
+
+
+
+
+
+
+
+
+
         //[HttpPost]
         //[Route("FTPUpload")]
         //public async Task<IActionResult> FTPUpload([FromForm] FileUploadVM fileUploadVM)
@@ -137,20 +159,22 @@ namespace Odorem.Api.Controllers
             //    file.CopyTo(ftpStream);
             //}
             //string sl = await ReadFormFileAsync(file);
-            byte[] buffer = new byte[1024];
 
-            var stream = file.OpenReadStream();
-            byte[] fileContents;
-            using (var ms = new MemoryStream())
-            {
-                int read;
-                while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
-                {
-                    ms.Write(buffer, 0, read);
-                }
-                fileContents = ms.ToArray();
-            }
-            _fileFtp.Upload(file);
+
+            ////byte[] buffer = new byte[1024];
+
+            ////var stream = file.OpenReadStream();
+            ////byte[] fileContents;
+            ////using (var ms = new MemoryStream())
+            ////{
+            ////    int read;
+            ////    while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
+            ////    {
+            ////        ms.Write(buffer, 0, read);
+            ////    }
+            ////    fileContents = ms.ToArray();
+            ////}
+          await  _fileFtp.Upload(file);
             //_fileFtp.Upload(fileContents.ToString(), file.FileName, "https://files.000webhost.com/public_html/");
             return Ok();
         }
@@ -177,11 +201,31 @@ namespace Odorem.Api.Controllers
         //}
 
         [HttpPost("Descargar")]
-        public byte[] Descargar(string nombre)
+        public async Task<IActionResult> DescargarAsync(string nombre)
         {
-            var result = _fileFtp.Download(nombre);
-            return result;
+            var result = await _fileFtp.DownloadAsync(nombre);
+
+            return Ok(result);
         }
+
+        private async void medir(string nombre)
+        {
+            // Crear un objeto Stopwatch
+            Stopwatch stopwatch = new Stopwatch();
+
+            // Iniciar el temporizador
+            stopwatch.Start();
+
+            // Llamar al método que queremos medir
+          
+
+            // Detener el temporizador
+            stopwatch.Stop();
+
+            // Mostrar el tiempo transcurrido
+            Console.WriteLine("Tiempo transcurrido: {0}", stopwatch.Elapsed);
+        }
+
 
         [HttpPost("GetFiles")]
         public List<string> GetFiles()
@@ -215,6 +259,12 @@ namespace Odorem.Api.Controllers
             //}
         }
 
+        [HttpGet("ObtenerMedidas")]
+        public async Task<IActionResult> ObtenerMedidas()
+        {
+            var resultado = _productosServices.ObtenerMedidas();
+            return Ok(resultado);
+        }
 
 
         public static async Task<string> ReadFormFileAsync(IFormFile file)

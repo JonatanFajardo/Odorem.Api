@@ -7,14 +7,7 @@ namespace Odorem.Api.Models
 {
     public partial class tbMedidas
     {
-        public tbMedidas()
-        {
-            tbProductos = new HashSet<tbProductos>();
-        }
-
         public int medi_Id { get; set; }
         public string medi_Medida { get; set; }
-
-        public virtual ICollection<tbProductos> tbProductos { get; set; }
     }
 }

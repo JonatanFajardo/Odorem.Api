@@ -8,12 +8,13 @@ namespace Odorem.Api.Models
     public partial class tbProductos
     {
         public int prod_Id { get; set; }
+        public string prod_LinkDocumento { get; set; }
         public string prod_Nombre { get; set; }
-        public decimal? prod_Precio { get; set; }
-        public int? medi_Id { get; set; }
+        public decimal? prod_PrecioBruto { get; set; }
+        public decimal? prod_PrecioNeto { get; set; }
         public int? marc_Id { get; set; }
+        public string prod_Sexo { get; set; }
 
         public virtual tbMarcas marc { get; set; }
-        public virtual tbMedidas medi { get; set; }
     }
 }

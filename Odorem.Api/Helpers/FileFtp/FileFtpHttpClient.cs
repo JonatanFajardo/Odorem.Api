@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 
 namespace Odorem.Api.Helpers.FileFtp
 {
-    public class FileFtpHttpClient : IFileFtp
+    public class FileFtpHttpClient 
     {
         private readonly HttpClient _httpClient = new HttpClient();
 
@@ -50,10 +50,10 @@ namespace Odorem.Api.Helpers.FileFtp
             throw new NotImplementedException();
         }
 
-        string IFileFtp.Upload(IFormFile File)
-        {
-            throw new NotImplementedException();
-        }
+        //string IFileFtp.Upload(IFormFile File)
+        //{
+        //    throw new NotImplementedException();
+        //}
 
         public byte[] Download(string NombreImagen)
         {

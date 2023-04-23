@@ -25,24 +25,27 @@ namespace Odorem.Api.Odorem
         public virtual DbSet<tbMarcas> tbMarcas { get; set; }
         public virtual DbSet<tbMedidas> tbMedidas { get; set; }
         public virtual DbSet<tbProductos> tbProductos { get; set; }
+        public virtual DbSet<tbProductos_tbMedidas> tbProductos_tbMedidas { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseSqlServer("Data Source=JOHN-EB\\SQLEXPRESS;Initial Catalog=DB_Odorem;Integrated Security=True");
+                optionsBuilder.UseSqlServer("Data Source=DESKTOP-IF73J53\\SQLEXPRESS;Initial Catalog=DB_Odorem;Integrated Security=True");
             }
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
+
             modelBuilder.ApplyConfiguration(new Configurations.RolConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.UsuariosConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbMarcasConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbMedidasConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbProductosConfiguration());
-
+            modelBuilder.ApplyConfiguration(new Configurations.tbProductos_tbMedidasConfiguration());
             OnModelCreatingPartial(modelBuilder);
         }
 

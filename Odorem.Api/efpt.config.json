@@ -8,6 +8,7 @@
    "ModelNamespace": null,
    "OutputContextPath": "Infrastructure",
    "OutputPath": "Models",
+   "PreserveCasingWithRegex": true,
    "ProjectRootNamespace": "Odorem.Api",
    "Schemas": null,
    "SelectedHandlebarsLanguage": 0,
@@ -30,13 +31,19 @@
          "ObjectType": 0
       },
       {
+         "Name": "[dbo].[tbProductos_tbMedidas]",
+         "ObjectType": 0
+      },
+      {
          "Name": "[dbo].[Usuarios]",
          "ObjectType": 0
       }
    ],
-   "UiHint": "JOHN-EB\\SQLEXPRESS.DB_Odorem",
+   "UiHint": "DESKTOP-IF73J53\\SQLEXPRESS.DB_Odorem",
+   "UncountableWords": null,
    "UseBoolPropertiesWithoutDefaultSql": false,
    "UseDatabaseNames": true,
+   "UseDateOnlyTimeOnly": false,
    "UseDbContextSplitting": true,
    "UseFluentApiOnly": true,
    "UseHandleBars": false,
@@ -44,12 +51,11 @@
    "UseInflector": false,
    "UseLegacyPluralizer": false,
    "UseManyToManyEntity": true,
-   "UseNoConstructor": false,
    "UseNoDefaultConstructor": false,
-   "UseNoNavigations": false,
    "UseNoObjectFilter": false,
    "UseNodaTime": false,
    "UseNullableReferences": false,
    "UseSchemaFolders": false,
-   "UseSpatial": false
+   "UseSpatial": false,
+   "UseT4": false
 }

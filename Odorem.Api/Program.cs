@@ -1,4 +1,6 @@
+using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using Odorem.Api;
 using Odorem.Api.Feature;
 using Odorem.Api.Feature.Auth;
 using Odorem.Api.Helpers.FileFtp;
@@ -25,10 +27,20 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<DB_OdoremContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("ODOREM")));
 var s = builder.Configuration.GetConnectionString("ODOREM");
+//builder.Services.AddAutoMapper(typeof(MapProfile));
+
+
 builder.Services.AddTransient<ProductosServices>();
 builder.Services.AddTransient<LogninService>();
+builder.Services.AddTransient<MarcasService>();
 builder.Services.AddTransient<IFileFtp, FileFtpWebRequest>();
 
+// Auto Mapper Configurations
+var mapperConfig = new MapperConfiguration(mc =>
+{
+    mc.AddProfile(new MapProfile());
+});
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 //builder.Services.AddDbContext<LogisticDbContext>(o => o.UseSqlServer(
 //                builder._Configuration.GetConnectionStringFromENV("LOGISTIC")
 
