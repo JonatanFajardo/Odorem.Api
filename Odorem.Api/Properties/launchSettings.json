@@ -19,6 +19,34 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
+    "Desarrollo": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "https://localhost:7175;http://localhost:5175",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_PASSWORD": "CAMBIAR_PASSWORD",
+        "DB_USER": "desarrollo",
+        "DB_NAME": "DB_Odorem",
+        "DB_SERVER": "DESKTOP-IF73J53\\SQLEXPRESS"
+      }
+    },
+    "Production": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "https://localhost:7175;http://localhost:5175",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_PASSWORD": "CAMBIAR_PASSWORD",
+        "DB_USER": "desarrollo",
+        "DB_NAME": "DB_Odorem",
+        "DB_SERVER": "DESKTOP-IF73J53\\SQLEXPRESS"
+      }
+    },
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,

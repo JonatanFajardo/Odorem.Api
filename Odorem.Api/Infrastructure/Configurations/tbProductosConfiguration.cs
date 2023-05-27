@@ -15,11 +15,17 @@ namespace Odorem.Api.Odorem.Configurations
         {
             entity.HasKey(e => e.prod_Id);
 
+            entity.Property(e => e.prod_Description).HasMaxLength(4000);
+
             entity.Property(e => e.prod_LinkDocumento)
                 .HasMaxLength(5000)
                 .IsUnicode(false);
 
             entity.Property(e => e.prod_Nombre).HasMaxLength(450);
+
+            entity.Property(e => e.prod_NombreDocumento)
+                .HasMaxLength(5000)
+                .IsUnicode(false);
 
             entity.Property(e => e.prod_PrecioBruto).HasColumnType("decimal(10, 2)");
 

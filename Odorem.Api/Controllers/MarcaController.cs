@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Odorem.Api.Feature;
 
 namespace Odorem.Api.Controllers
@@ -18,7 +17,6 @@ namespace Odorem.Api.Controllers
         [HttpGet("ObtenerMarcas")]
         public async Task<IActionResult> ObtenerMarcas()
         {
-
             var result = await _marcasService.ObtenerMarcasAsync();
             return Ok(result);
         }

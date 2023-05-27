@@ -10,8 +10,8 @@ namespace Odorem.Api.Feature.Dtos
     {
         public int prod_Id { get; set; }
         public string prod_Nombre { get; set; }
+        public string prod_Description { get; set; }
         public decimal? prod_Precio { get; set; }
-
         public string prod_LinkDocumento { get; set; }
         public string? prod_Documento { get; set; }
         public string? medida { get; set; }

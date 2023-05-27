@@ -1,10 +1,7 @@
-﻿ 
-
-namespace Odorem.Api.Helpers.FileFtp.Dtos
+﻿namespace Odorem.Api.Helpers.FileFtp.Dtos
 {
     public class ArchivoModel
     {
-         
         public string File64String { get; set; }
         public string Name { get; set; }
         public IFormFile? File { get; set; }
@@ -12,7 +9,6 @@ namespace Odorem.Api.Helpers.FileFtp.Dtos
         //{
         //    foreach (var file in Files)
         //    {
-
         //        //IFormFile file64 = ConvertBase64StringToIFormFile(file, Names);
         //        string re = _fileFtp.Upload(file64);
         //    }

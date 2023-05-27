@@ -9,7 +9,9 @@ namespace Odorem.Api.Models
     {
         public int prod_Id { get; set; }
         public string prod_LinkDocumento { get; set; }
+        public string prod_NombreDocumento { get; set; }
         public string prod_Nombre { get; set; }
+        public string prod_Description { get; set; }
         public decimal? prod_PrecioBruto { get; set; }
         public decimal? prod_PrecioNeto { get; set; }
         public int? marc_Id { get; set; }

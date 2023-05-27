@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.Net;
+﻿using System.Net;
 
 namespace Odorem.Api.Helpers.FileFtp
 {
@@ -7,6 +6,7 @@ namespace Odorem.Api.Helpers.FileFtp
     {
         public IConfiguration _Configuration { get; }
         public string Destiny { get; set; }
+
         public FileFtpWebRequest(IConfiguration configuration)
         {
             _Configuration = configuration;
@@ -20,7 +20,7 @@ namespace Odorem.Api.Helpers.FileFtp
                 //var title = _Configuration.GetSection("LoggingFTP:algo").Value;
 
                 FtpWebRequest request = CreateFtpWebRequest(WebRequestMethods.Ftp.ListDirectory);
-                 
+
                 request.Credentials = new NetworkCredential(_Configuration[$"{Destiny}:User"], _Configuration[$"{Destiny}:Password"]);
                 FtpWebResponse response = (FtpWebResponse)request.GetResponse();
                 Stream responseStream = response.GetResponseStream();
@@ -42,7 +42,6 @@ namespace Odorem.Api.Helpers.FileFtp
 
         public async Task<string?> Upload(IFormFile File)
         {
-
             try
             {
                 string uploadUrl = $"{File.FileName}";
@@ -53,7 +52,6 @@ namespace Odorem.Api.Helpers.FileFtp
                 //request.Credentials = new NetworkCredential(_Configuration["LoggingFTP:User"], _Configuration["LoggingFTP:Password"]);
 
                 FtpWebRequest request = CreateFtpWebRequest(WebRequestMethods.Ftp.UploadFile, uploadUrl);
-
 
                 var stream = File.OpenReadStream();
                 byte[] buffer = new byte[1024];
@@ -106,7 +104,6 @@ namespace Odorem.Api.Helpers.FileFtp
             }
         }
 
-
         public string? Download(string NombreImagen)
         {
             try
@@ -132,7 +129,6 @@ namespace Odorem.Api.Helpers.FileFtp
             }
         }
 
-
         private FtpWebRequest CreateFtpWebRequest(string method, string path = null)
         {
             string Uri;
@@ -147,10 +143,9 @@ namespace Odorem.Api.Helpers.FileFtp
             //req.Method = method;
             req.Credentials = new NetworkCredential(_Configuration[$"{Destiny}:User"], _Configuration[$"{Destiny}:Password"]);
 
-
             return req;
         }
-    
+
         //public void Upload(IFormFile File)
         //{
         //    throw new NotImplementedException();

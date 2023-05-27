@@ -1,9 +1,6 @@
-﻿
-
-namespace Odorem.Api.Helpers
+﻿namespace Odorem.Api.Helpers
 {
     public class FilesSources
     {
-
     }
 }

@@ -25,10 +25,9 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddDbContext<DB_OdoremContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("ODOREM")));
-var s = builder.Configuration.GetConnectionString("ODOREM");
+var connectionString = builder.Configuration.GetConnectionString("ODOREM");
+builder.Services.AddDbContext<DB_OdoremContext>(options => options.UseSqlServer(connectionString));
 //builder.Services.AddAutoMapper(typeof(MapProfile));
-
 
 builder.Services.AddTransient<ProductosServices>();
 builder.Services.AddTransient<LogninService>();
@@ -57,7 +56,6 @@ app.UseCors(MyAllowSpecificOrigins);
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
 
 app.MapControllers();
 

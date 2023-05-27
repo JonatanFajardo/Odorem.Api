@@ -1,5 +1,6 @@
 ﻿using Odorem.Api.Models;
 using Odorem.Api.Odorem;
+
 namespace Odorem.Api.Feature.Auth
 {
     public class LogninService
@@ -16,9 +17,6 @@ namespace Odorem.Api.Feature.Auth
             var usuario = _OdoremContext.Usuarios.Where(x => x.Usuario == user && x.Contrasena == pass).FirstOrDefault();
             //if (usuario is null)
             return usuario;
-
-
-
 
             //throw new NotImplementedException();
         }
