@@ -5,7 +5,7 @@
    "DefaultDacpacSchema": null,
    "FilterSchemas": false,
    "IncludeConnectionString": true,
-   "ModelNamespace": null,
+   "ModelNamespace": "",
    "OutputContextPath": "Infrastructure",
    "OutputPath": "Models",
    "PreserveCasingWithRegex": true,
@@ -16,6 +16,14 @@
    "Tables": [
       {
          "Name": "[dbo].[Rol]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbCategorias]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbGeneros]",
          "ObjectType": 0
       },
       {
@@ -32,6 +40,18 @@
       },
       {
          "Name": "[dbo].[tbProductos_tbMedidas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbRoles]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbTipoFragancias]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbUsuarios]",
          "ObjectType": 0
       },
       {

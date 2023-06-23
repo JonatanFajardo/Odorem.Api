@@ -22,10 +22,15 @@ namespace Odorem.Api.Odorem
 
         public virtual DbSet<Rol> Rol { get; set; }
         public virtual DbSet<Usuarios> Usuarios { get; set; }
+        public virtual DbSet<tbCategorias> tbCategorias { get; set; }
+        public virtual DbSet<tbGeneros> tbGeneros { get; set; }
         public virtual DbSet<tbMarcas> tbMarcas { get; set; }
         public virtual DbSet<tbMedidas> tbMedidas { get; set; }
         public virtual DbSet<tbProductos> tbProductos { get; set; }
         public virtual DbSet<tbProductos_tbMedidas> tbProductos_tbMedidas { get; set; }
+        public virtual DbSet<tbRoles> tbRoles { get; set; }
+        public virtual DbSet<tbTipoFragancias> tbTipoFragancias { get; set; }
+        public virtual DbSet<tbUsuarios> tbUsuarios { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -42,10 +47,15 @@ namespace Odorem.Api.Odorem
 
             modelBuilder.ApplyConfiguration(new Configurations.RolConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.UsuariosConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.tbCategoriasConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.tbGenerosConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbMarcasConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbMedidasConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbProductosConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.tbProductos_tbMedidasConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.tbRolesConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.tbTipoFraganciasConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.tbUsuariosConfiguration());
             OnModelCreatingPartial(modelBuilder);
         }
 

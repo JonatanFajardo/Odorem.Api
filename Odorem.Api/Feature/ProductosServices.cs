@@ -1,67 +1,112 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Odorem.Api.Feature.Dtos;
 using Odorem.Api.Helpers.FileFtp;
+using Odorem.Api.Models;
 using Odorem.Api.Odorem;
 
 namespace Odorem.Api.Feature
 {
     public class ProductosServices
     {
-        private DB_OdoremContext _context;
-        private IMapper _mapper;
-        private IFileFtp _fileFtp;
+        private readonly DB_OdoremContext _context;
+        private readonly IMapper _mapper;
+        private readonly IFileFtp _fileFtp;
 
         public ProductosServices(DB_OdoremContext context, IFileFtp fileFtp)
         {
             _context = context;
-            //_mapper = mapper;
+            _mapper = mapper;
             _fileFtp = fileFtp;
         }
 
         public async Task<List<ProductosDto>> ObtenerProductos()
         {
+            const string dominio = "https://odorems.000webhostapp.com/assets/images/products/";
             List<ProductosDto>? result = (from Productos in await _context.tbProductos.ToListAsync()
                                               //join Medidas in _context.tbMedidas.ToList()
-                                              //on Productos.prod_Id equals Medidas.medi_Id
+                                              //on Productos.IdProducto equals Medidas.medi_Id
                                           join Marcas in await _context.tbMarcas.ToListAsync()
-                                          on Productos.marc_Id equals Marcas.marc_Id
+                                          on Productos.IdMarca equals Marcas.IdMarca
                                           select new ProductosDto
                                           {
-                                              prod_Id = Productos.prod_Id,
-                                              prod_Nombre = Productos.prod_Nombre,
-                                              prod_Description = Productos.prod_Description,
-                                              prod_Precio = Productos.prod_PrecioBruto,
-                                              prod_LinkDocumento = Productos.prod_LinkDocumento,
-                                              //prod_Documento = await _fileFtp.DownloadAsync(Productos.prod_LinkDocumento),
-                                              marc_Id = Marcas.marc_Id,
-                                              marca = Marcas.marc_Nombre,
+                                              IdProducto = Productos.IdProducto,
+                                              Nombre = Productos.Nombre,
+                                              Description = Productos.Description,
+                                              Precio = Productos.PrecioBruto,
+                                              LinkDocumento = dominio + Productos.NombreDocumento,
+                                              //Documento = await _fileFtp.DownloadAsync(Productos.LinkDocumento),
+                                              IdMarca = Marcas.IdMarca,
+                                              marca = Marcas.Nombre,
                                           }).ToList();
+            Random random = new Random();
+            List<ProductosDto> productosAleatorios = result.OrderBy(x => random.Next()).ToList();
+            return productosAleatorios;
+        }
+
+        public async Task<ProductoDetalleDto> BuscarProducto(int id)
+        {
+            const string dominio = "https://odorems.000webhostapp.com/assets/images/products/";
+            ProductoDetalleDto? result = (from Productos in await _context.tbProductos.ToListAsync()
+                                          join Marcas in await _context.tbMarcas.ToListAsync()
+                                          on Productos.IdMarca equals Marcas.IdMarca
+                                          join Genero in await _context.tbGeneros.ToListAsync()
+                                          on Productos.IdGenero equals Genero.IdGenero
+                                          join Categoria in await _context.tbCategorias.ToListAsync()
+                                          on Productos.IdCategoria equals Categoria.IdCategoria
+                                          join tbTipoFragancias in await _context.tbTipoFragancias.ToListAsync()
+                                          on Productos.IdTipoFragancia equals tbTipoFragancias.IdTipoFragancia
+                                          where Productos.IdProducto == id
+                                          select new ProductoDetalleDto
+                                          {
+                                              IdProducto = Productos.IdProducto,
+                                              Nombre = Productos.Nombre,
+                                              Description = Productos.Description,
+                                              Precio = Productos.PrecioBruto,
+                                              LinkDocumento = dominio + Productos.NombreDocumento,
+                                              AnioLanzamiento = Productos.AnioLanzamiento,
+                                              nombreGenero = Genero.Nombre,
+                                              IdGenero = Genero.IdGenero,
+                                              categoria = Categoria.Nombre,
+                                              IdCategoria = Categoria.IdCategoria,
+                                              tipoFragancia = tbTipoFragancias.Nombre,
+                                              IdTipoFragancia = tbTipoFragancias.IdTipoFragancia,
+                                              NotasPrincipales = Productos.NotasPrincipales,
+                                              IdMarca = Marcas.IdMarca,
+                                              marca = Marcas.Nombre,
+                                          }).FirstOrDefault();
             return result;
         }
 
-        [HttpGet("BuscarProducto/{id}")]
-        public async Task<ProductosDto> BuscarProducto(int id)
+        public async Task<List<ProductosDto>> ObtenerProductosSimilares(int IdFragancia, int Cantidad)
         {
-            ProductosDto? result = (from Productos in await _context.tbProductos.ToListAsync()
-                                        //join Medidas in _context.tbMedidas.ToList()
-                                        //on Productos.prod_Id equals Medidas.medi_Id
-                                    join Marcas in await _context.tbMarcas.ToListAsync()
-                                    on Productos.marc_Id equals Marcas.marc_Id
-                                    where Productos.prod_Id == id
-                                    select new ProductosDto
-                                    {
-                                        prod_Id = Productos.prod_Id,
-                                        prod_Nombre = Productos.prod_Nombre,
-                                        prod_Description = Productos.prod_Description,
-                                        prod_Precio = Productos.prod_PrecioBruto,
-                                        prod_LinkDocumento = Productos.prod_LinkDocumento,
-                                        //prod_Documento = await _fileFtp.DownloadAsync(Productos.prod_LinkDocumento),
-                                        marc_Id = Marcas.marc_Id,
-                                        marca = Marcas.marc_Nombre,
-                                    }).FirstOrDefault();
-            return result;
+            const string dominio = "https://odorems.000webhostapp.com/assets/images/products/";
+            List<ProductosDto>? result = (from Productos in await _context.tbProductos.ToListAsync()
+                                          join Marcas in await _context.tbMarcas.ToListAsync()
+                                          on Productos.IdMarca equals Marcas.IdMarca
+                                          join Genero in await _context.tbGeneros.ToListAsync()
+                                          on Productos.IdGenero equals Genero.IdGenero
+                                          join Categoria in await _context.tbCategorias.ToListAsync()
+                                          on Productos.IdCategoria equals Categoria.IdCategoria
+                                          join tbTipoFragancias in await _context.tbTipoFragancias.ToListAsync()
+                                          on Productos.IdTipoFragancia equals tbTipoFragancias.IdTipoFragancia
+                                          where tbTipoFragancias.IdTipoFragancia == IdFragancia
+                                          select new ProductosDto
+                                          {
+                                              IdProducto = Productos.IdProducto,
+                                              Nombre = Productos.Nombre,
+                                              Description = Productos.Description,
+                                              Precio = Productos.PrecioBruto,
+                                              LinkDocumento = dominio + Productos.NombreDocumento,
+                                              categoria = Categoria.Nombre,
+                                              IdCategoria = Categoria.IdCategoria,
+                                          }).ToList();
+
+
+            // Obtener 4 productos aleatorios
+            Random random = new Random();
+            List<ProductosDto> productosAleatorios = result.OrderBy(x => random.Next()).Take(Cantidad).ToList();
+            return productosAleatorios;
         }
 
         public List<MedidasDto> ObtenerMedidas()

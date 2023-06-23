@@ -9,8 +9,8 @@ namespace Odorem.Api.Feature.Dtos
     public partial class MarcasDto
     {
 
-        public int marc_Id { get; set; }
-        public string marc_Nombre { get; set; }
+        public int IdMarca { get; set; }
+        public string Nombre { get; set; }
         public  int marc_cantidad { get; set; }
 
     }

@@ -12,8 +12,8 @@ namespace Odorem.Api.Models
             tbProductos = new HashSet<tbProductos>();
         }
 
-        public int marc_Id { get; set; }
-        public string marc_Nombre { get; set; }
+        public int IdMarca { get; set; }
+        public string Nombre { get; set; }
 
         public virtual ICollection<tbProductos> tbProductos { get; set; }
     }

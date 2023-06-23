@@ -7,16 +7,25 @@ namespace Odorem.Api.Models
 {
     public partial class tbProductos
     {
-        public int prod_Id { get; set; }
-        public string prod_LinkDocumento { get; set; }
-        public string prod_NombreDocumento { get; set; }
-        public string prod_Nombre { get; set; }
-        public string prod_Description { get; set; }
-        public decimal? prod_PrecioBruto { get; set; }
-        public decimal? prod_PrecioNeto { get; set; }
-        public int? marc_Id { get; set; }
-        public string prod_Sexo { get; set; }
+        public int IdProducto { get; set; }
+        public string LinkDocumento { get; set; }
+        public string NombreDocumento { get; set; }
+        public string Nombre { get; set; }
+        public string Description { get; set; }
+        public decimal? PrecioBruto { get; set; }
+        public decimal? PrecioNeto { get; set; }
+        public int? IdMarca { get; set; }
+        public string Sexo { get; set; }
+        public int? AnioLanzamiento { get; set; }
+        public int? IdGenero { get; set; }
+        public int? IdTipoFragancia { get; set; }
+        public int? IdCategoria { get; set; }
+        public string NotasPrincipales { get; set; }
+        public int? Rating { get; set; }
 
-        public virtual tbMarcas marc { get; set; }
+        public virtual tbCategorias IdCategoriaNavigation { get; set; }
+        public virtual tbGeneros IdGeneroNavigation { get; set; }
+        public virtual tbMarcas IdMarcaNavigation { get; set; }
+        public virtual tbTipoFragancias IdTipoFraganciaNavigation { get; set; }
     }
 }

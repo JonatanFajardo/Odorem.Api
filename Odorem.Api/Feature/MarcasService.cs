@@ -23,17 +23,17 @@ namespace Odorem.Api.Feature
             //var marcas = (from marca in await _OdoremContext.tbMarcas.ToListAsync()
             //                    select new MarcasDto
             //                    {
-            //                        marc_Id = marca.marc_Id,
-            //                        marc_Nombre = marca.marc_Nombre,
-            //                        marc_cantidad = marca.tbProductos.Where(x => x.marc_Id == marca.marc_Id).Count()
+            //                        IdMarca = marca.IdMarca,
+            //                        Nombre = marca.Nombre,
+            //                        marc_cantidad = marca.tbProductos.Where(x => x.IdMarca == marca.IdMarca).Count()
             //                    }).ToList();
 
             var marcas = await _OdoremContext.tbMarcas.Include(x => x.tbProductos)
                 .Select(md => new MarcasDto
                 {
-                    marc_Id = md.marc_Id,
-                    marc_Nombre = md.marc_Nombre,
-                    marc_cantidad = md.tbProductos.Count(p => p.marc_Id == md.marc_Id)
+                    IdMarca = md.IdMarca,
+                    Nombre = md.Nombre,
+                    marc_cantidad = md.tbProductos.Count(p => p.IdMarca == md.IdMarca)
                 }).ToListAsync();
 
             var marcasMap = _mapper.Map<List<MarcasDto>>(marcas);

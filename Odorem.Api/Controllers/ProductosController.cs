@@ -21,11 +21,25 @@ namespace Odorem.Api.Controllers
         }
 
         [HttpGet("ObtenerProductosCards")]
-        public async Task<IActionResult> ObtenerProductosCardsAsync()
+        public async Task<IActionResult> ObtenerProductosCards()
         {
             List<Feature.Dtos.ProductosDto> ObtenerProductos = await _productosServices.ObtenerProductos();
 
             return Ok(ObtenerProductos);
+        }
+
+        [HttpGet("BuscarProducto/{Id}")]
+        public async Task<IActionResult> BuscarProducto(int Id)
+        {
+            var result = await _productosServices.BuscarProducto(Id);
+            return Ok(result);
+        }
+
+        [HttpGet("ObtenerProductosSimilares/{Id}/{Cantidad}")]
+        public async Task<IActionResult> ObtenerProductosSimilares(int Id, int Cantidad)
+        {
+            var result = await _productosServices.ObtenerProductosSimilares(Id, Cantidad);
+            return Ok(result);
         }
 
         [HttpPost("subir")]

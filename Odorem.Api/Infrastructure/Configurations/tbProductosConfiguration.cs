@@ -13,33 +13,52 @@ namespace Odorem.Api.Odorem.Configurations
     {
         public void Configure(EntityTypeBuilder<tbProductos> entity)
         {
-            entity.HasKey(e => e.prod_Id);
+            entity.HasKey(e => e.IdProducto);
 
-            entity.Property(e => e.prod_Description).HasMaxLength(4000);
+            entity.Property(e => e.Description).HasMaxLength(4000);
 
-            entity.Property(e => e.prod_LinkDocumento)
+            entity.Property(e => e.LinkDocumento)
                 .HasMaxLength(5000)
                 .IsUnicode(false);
 
-            entity.Property(e => e.prod_Nombre).HasMaxLength(450);
+            entity.Property(e => e.Nombre).HasMaxLength(450);
 
-            entity.Property(e => e.prod_NombreDocumento)
+            entity.Property(e => e.NombreDocumento)
                 .HasMaxLength(5000)
                 .IsUnicode(false);
 
-            entity.Property(e => e.prod_PrecioBruto).HasColumnType("decimal(10, 2)");
+            entity.Property(e => e.NotasPrincipales)
+                .HasMaxLength(150)
+                .IsUnicode(false);
 
-            entity.Property(e => e.prod_PrecioNeto).HasColumnType("decimal(10, 2)");
+            entity.Property(e => e.PrecioBruto).HasColumnType("decimal(10, 2)");
 
-            entity.Property(e => e.prod_Sexo)
+            entity.Property(e => e.PrecioNeto).HasColumnType("decimal(10, 2)");
+
+            entity.Property(e => e.Sexo)
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
 
-            entity.HasOne(d => d.marc)
+            entity.HasOne(d => d.IdCategoriaNavigation)
                 .WithMany(p => p.tbProductos)
-                .HasForeignKey(d => d.marc_Id)
+                .HasForeignKey(d => d.IdCategoria)
+                .HasConstraintName("FK_tbProductos_tbCategorias");
+
+            entity.HasOne(d => d.IdGeneroNavigation)
+                .WithMany(p => p.tbProductos)
+                .HasForeignKey(d => d.IdGenero)
+                .HasConstraintName("FK_tbProductos_tbGeneros");
+
+            entity.HasOne(d => d.IdMarcaNavigation)
+                .WithMany(p => p.tbProductos)
+                .HasForeignKey(d => d.IdMarca)
                 .HasConstraintName("FK_tbProductos_tbMarcas");
+
+            entity.HasOne(d => d.IdTipoFraganciaNavigation)
+                .WithMany(p => p.tbProductos)
+                .HasForeignKey(d => d.IdTipoFragancia)
+                .HasConstraintName("FK_tbProductos_tbTipoFragancias");
 
             OnConfigurePartial(entity);
         }

@@ -13,9 +13,9 @@ namespace Odorem.Api.Odorem.Configurations
     {
         public void Configure(EntityTypeBuilder<tbMarcas> entity)
         {
-            entity.HasKey(e => e.marc_Id);
+            entity.HasKey(e => e.IdMarca);
 
-            entity.Property(e => e.marc_Nombre).HasMaxLength(450);
+            entity.Property(e => e.Nombre).HasMaxLength(450);
 
             OnConfigurePartial(entity);
         }
