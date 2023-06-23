@@ -16,7 +16,7 @@ namespace Odorem.Api.Feature
         public ProductosServices(DB_OdoremContext context, IFileFtp fileFtp)
         {
             _context = context;
-            _mapper = mapper;
+            //_mapper = mapper;
             _fileFtp = fileFtp;
         }
 
