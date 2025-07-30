@@ -17,6 +17,8 @@ namespace Odorem.Api.Odorem.Configurations
 
             entity.Property(e => e.Description).HasMaxLength(4000);
 
+            entity.Property(e => e.FechaRegistro).HasColumnType("datetime");
+
             entity.Property(e => e.LinkDocumento)
                 .HasMaxLength(5000)
                 .IsUnicode(false);

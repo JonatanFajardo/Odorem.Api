@@ -23,6 +23,14 @@
          "ObjectType": 0
       },
       {
+         "Name": "[dbo].[tbClientes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbFAQ]",
+         "ObjectType": 0
+      },
+      {
          "Name": "[dbo].[tbGeneros]",
          "ObjectType": 0
       },
@@ -32,6 +40,10 @@
       },
       {
          "Name": "[dbo].[tbMedidas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbNoticiasFragancias]",
          "ObjectType": 0
       },
       {

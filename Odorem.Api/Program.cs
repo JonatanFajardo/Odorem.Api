@@ -26,12 +26,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration.GetConnectionString("ODOREM");
-builder.Services.AddDbContext<DB_OdoremContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<DB_OdoremContext>(options => options.UseSqlServer(connectionString,
+     options => options.EnableRetryOnFailure()));
 //builder.Services.AddAutoMapper(typeof(MapProfile));
 
-builder.Services.AddTransient<ProductosServices>();
+builder.Services.AddScoped<ProductosServices>();
 builder.Services.AddTransient<LogninService>();
 builder.Services.AddTransient<MarcasService>();
+builder.Services.AddTransient<FaqServices>();
+builder.Services.AddTransient<NoticiasFraganciasServices>();
 builder.Services.AddTransient<IFileFtp, FileFtpWebRequest>();
 
 // Auto Mapper Configurations

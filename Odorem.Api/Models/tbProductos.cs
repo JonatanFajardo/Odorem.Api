@@ -22,6 +22,7 @@ namespace Odorem.Api.Models
         public int? IdCategoria { get; set; }
         public string NotasPrincipales { get; set; }
         public int? Rating { get; set; }
+        public DateTime? FechaRegistro { get; set; }
 
         public virtual tbCategorias IdCategoriaNavigation { get; set; }
         public virtual tbGeneros IdGeneroNavigation { get; set; }
